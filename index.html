@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Solutions - Engineering Mathematics I</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #004080;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #004080;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        h2 {
+            font-size: 18px;
+            color: #555;
+            margin-top: 0;
+        }
+        .group-header {
+            background-color: #004080;
+            color: white;
+            padding: 10px;
+            margin-top: 30px;
+            border-radius: 4px;
+        }
+        .question-block {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+        .question-text {
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 15px;
+        }
+        .solution {
+            background-color: #f9fdf9;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+        }
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+        }
+        .matrix {
+            display: inline-table;
+            vertical-align: middle;
+            border-left: 2px solid #000;
+            border-right: 2px solid #000;
+            padding: 0 5px;
+        }
+        .matrix-row {
+            display: table-row;
+        }
+        .matrix-cell {
+            display: table-cell;
+            padding: 2px 10px;
+            text-align: center;
+        }
+        .or-divider {
+            text-align: center;
+            font-weight: bold;
+            color: #d9534f;
+            margin: 20px 0;
+            text-transform: uppercase;
+        }
+        code {
+            background: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+    </style>
+    <!-- MathJax for rendering math equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ADAMAS UNIVERSITY</h1>
+        <h2>End Semester Examination December 2024</h2>
+        <p><strong>Subject:</strong> Engineering Mathematics I (MTH11501) | <strong>Duration:</strong> 180 Minutes | <strong>Max Marks:</strong> 50</p>
+    </header>
+
+    <!-- GROUP A -->
+    <div class="group-header">Group A: Answer All 5 Questions (5 x 2 = 10 Marks)</div>
+
+    <div class="question-block">
+        <div class="question-text">1. Show that \(\lim_{x \to 0} \frac{|x|}{x}\) does not exist.</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>To evaluate the limit, we calculate the Left Hand Limit (LHL) and the Right Hand Limit (RHL).</p>
+            <ul>
+                <li><strong>LHL:</strong> As \(x \to 0^-\) (x is negative), \(|x| = -x\).<br>
+                \(\lim_{x \to 0^-} \frac{-x}{x} = -1\)</li>
+                <li><strong>RHL:</strong> As \(x \to 0^+\) (x is positive), \(|x| = x\).<br>
+                \(\lim_{x \to 0^+} \frac{x}{x} = 1\)</li>
+            </ul>
+            <p>Since \(\text{LHL} \neq \text{RHL}\), the limit does not exist.</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">2. If \(u = \frac{y}{z} + \frac{z}{x} + \frac{x}{y}\), then show that \(x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} + z\frac{\partial u}{\partial z} = 0\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>We check if \(u(x,y,z)\) is a homogeneous function. Let \(x \to tx, y \to ty, z \to tz\).</p>
+            <p>\(u(tx, ty, tz) = \frac{ty}{tz} + \frac{tz}{tx} + \frac{tx}{ty} = \frac{y}{z} + \frac{z}{x} + \frac{x}{y} = t^0 \cdot u(x,y,z)\).</p>
+            <p>\(u\) is a homogeneous function of degree \(n = 0\).</p>
+            <p>According to <strong>Euler’s Theorem for Homogeneous Functions</strong>: \(x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} + z\frac{\partial u}{\partial z} = n \cdot u\).</p>
+            <p>Since \(n=0\), the result is \(0 \cdot u = 0\). <em>(Proved)</em></p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">3. Evaluate \(\int_{0}^{\frac{\pi}{2}} \sin^3 x \cos^4 x \, dx\) using Beta and Gamma functions.</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Using the formula: \(\int_{0}^{\pi/2} \sin^p x \cos^q x \, dx = \frac{\Gamma(\frac{p+1}{2})\Gamma(\frac{q+1}{2})}{2\Gamma(\frac{p+q+2}{2})}\)</p>
+            <p>Here, \(p=3, q=4\).</p>
+            <p>\(I = \frac{\Gamma(2)\Gamma(5/2)}{2\Gamma(9/2)}\)</p>
+            <p>Note that \(\Gamma(2) = 1!\) and \(\Gamma(n) = (n-1)\Gamma(n-1)\).</p>
+            <p>\(I = \frac{1 \cdot \Gamma(5/2)}{2 \cdot \frac{7}{2} \cdot \frac{5}{2} \cdot \Gamma(5/2)} = \frac{1}{2 \cdot \frac{35}{4}} = \frac{1}{\frac{35}{2}} = \frac{2}{35}\).</p>
+            <p><em>Correction on simplification:</em> Denominator is \(2\Gamma(4.5)\). \(\Gamma(4.5) = 3.5 \times 2.5 \times 1.5 \times \dots\).
+            Alternatively, cancelling \(\Gamma(2.5)\) directly:
+            \(\frac{1 \cdot \Gamma(2.5)}{2 \cdot 3.5 \cdot 2.5 \cdot \Gamma(2.5)} = \frac{1}{7 \Gamma(2.5)} \times \Gamma(2.5) \text{ -- Wait, simply: } \frac{1 \cdot \Gamma(2.5)}{2 \cdot (3.5)(\Gamma(3.5))} = \frac{\Gamma(2.5)}{2(3.5)(2.5)\Gamma(2.5)} = \frac{1}{2(3.5)(2.5)} = \frac{1}{17.5} \)... Let's re-calculate accurately.</p>
+            <p>Correct simplification:
+            \(\Gamma(9/2) = \frac{7}{2}\Gamma(7/2) = \frac{7}{2}\frac{5}{2}\Gamma(5/2)\).
+            Expression: \(\frac{\Gamma(2)\Gamma(5/2)}{2 \cdot \frac{7}{2} \cdot \frac{5}{2} \cdot \Gamma(5/2)} = \frac{1}{2 \cdot \frac{35}{4}} = \frac{2}{35}\).
+            </p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">4. Express matrix \(A = \begin{pmatrix} 2+i & -i \\ -7+i & 5 \end{pmatrix}\) as sum of Hermitian and skew-Hermitian matrices.</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>\(A = P + Q\), where \(P = \frac{1}{2}(A + A^\theta)\) (Hermitian) and \(Q = \frac{1}{2}(A - A^\theta)\) (Skew-Hermitian).</p>
+            <p>\(A^\theta = (\bar{A})^T = \begin{pmatrix} 2-i & -7-i \\ i & 5 \end{pmatrix}\).</p>
+            <p><strong>P (Hermitian):</strong> \(\frac{1}{2}\left[ \begin{pmatrix} 2+i & -i \\ -7+i & 5 \end{pmatrix} + \begin{pmatrix} 2-i & -7-i \\ i & 5 \end{pmatrix} \right] = \frac{1}{2} \begin{pmatrix} 4 & -7-2i \\ -7+2i & 10 \end{pmatrix} = \begin{pmatrix} 2 & -3.5-i \\ -3.5+i & 5 \end{pmatrix}\)</p>
+            <p><strong>Q (Skew-Hermitian):</strong> \(\frac{1}{2}\left[ \begin{pmatrix} 2+i & -i \\ -7+i & 5 \end{pmatrix} - \begin{pmatrix} 2-i & -7-i \\ i & 5 \end{pmatrix} \right] = \frac{1}{2} \begin{pmatrix} 2i & 7 \\ -7 & 0 \end{pmatrix} = \begin{pmatrix} i & 3.5 \\ -3.5 & 0 \end{pmatrix}\)</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">5. Given \(\vec{r} = x\hat{i} + y\hat{j}\) where \(x = 4t - \frac{t^2}{2}\) and \(y = 3 + 6t - \frac{t^3}{6}\). Find velocity and acceleration at \(t=2\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p><strong>Velocity (\(\vec{v} = \frac{d\vec{r}}{dt}\)):</strong><br>
+            \(v_x = \frac{dx}{dt} = 4 - t\)<br>
+            \(v_y = \frac{dy}{dt} = 6 - \frac{3t^2}{6} = 6 - \frac{t^2}{2}\)<br>
+            At \(t=2\): \(v_x = 4-2=2\), \(v_y = 6 - 2 = 4\).<br>
+            \(\vec{v} = 2\hat{i} + 4\hat{j}\)</p>
+            <p><strong>Acceleration (\(\vec{a} = \frac{d\vec{v}}{dt}\)):</strong><br>
+            \(a_x = -1\)<br>
+            \(a_y = -t\)<br>
+            At \(t=2\): \(a_x = -1\), \(a_y = -2\).<br>
+            \(\vec{a} = -\hat{i} - 2\hat{j}\)</p>
+        </div>
+    </div>
+
+    <!-- GROUP B -->
+    <div class="group-header">Group B: Answer All 5 Questions (5 x 4 = 20 Marks)</div>
+
+    <div class="question-block">
+        <div class="question-text">6. Verify Lagrange’s mean value theorem for \(f(x) = x(x - 1)(x - 2)\), \(0 \leq x \leq \frac{1}{2}\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Function: \(f(x) = x(x^2 - 3x + 2) = x^3 - 3x^2 + 2x\). Interval: \([0, 0.5]\).</p>
+            <p>1. \(f(x)\) is a polynomial, so it is continuous on \([0, 0.5]\) and differentiable on \((0, 0.5)\).</p>
+            <p>LMVT states there exists \(c \in (a, b)\) such that \(f'(c) = \frac{f(b) - f(a)}{b - a}\).</p>
+            <p>\(f(0) = 0\).<br>
+            \(f(0.5) = 0.5(0.5 - 1)(0.5 - 2) = 0.5(-0.5)(-1.5) = 0.375 = \frac{3}{8}\).</p>
+            <p>RHS: \(\frac{3/8 - 0}{1/2 - 0} = \frac{3/8}{1/2} = \frac{3}{4} = 0.75\).</p>
+            <p>\(f'(x) = 3x^2 - 6x + 2\).<br>
+            Set \(3c^2 - 6c + 2 = 0.75 \implies 3c^2 - 6c + 1.25 = 0\).</p>
+            <p>Roots: \(c = \frac{6 \pm \sqrt{36 - 4(3)(1.25)}}{6} = \frac{6 \pm \sqrt{36 - 15}}{6} = \frac{6 \pm \sqrt{21}}{6}\).</p>
+            <p>\(c = 1 \pm \frac{4.58}{6} = 1 \pm 0.76\).<br>
+            \(c_1 \approx 1.76\) (Outside interval).<br>
+            \(c_2 \approx 0.24\) (Inside interval \((0, 0.5)\)).</p>
+            <p>Since \(c \approx 0.24 \in (0, 0.5)\), LMVT is verified.</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">7. Deduce the reduction formula for \(\int \sec^n x \, dx\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Let \(I_n = \int \sec^n x \, dx = \int \sec^{n-2}x \cdot \sec^2 x \, dx\).</p>
+            <p>Apply Integration by Parts:<br>
+            \(u = \sec^{n-2}x \implies du = (n-2)\sec^{n-3}x \cdot \sec x \tan x \, dx = (n-2)\sec^{n-2}x \tan x \, dx\).<br>
+            \(dv = \sec^2 x \, dx \implies v = \tan x\).</p>
+            <p>\(I_n = \sec^{n-2}x \tan x - \int \tan x \cdot (n-2)\sec^{n-2}x \tan x \, dx\)<br>
+            \(I_n = \sec^{n-2}x \tan x - (n-2)\int \sec^{n-2}x (\sec^2 x - 1) \, dx\)<br>
+            \(I_n = \sec^{n-2}x \tan x - (n-2)[I_n - I_{n-2}]\)</p>
+            <p>Solving for \(I_n\):<br>
+            \(I_n(1 + n - 2) = \sec^{n-2}x \tan x + (n-2)I_{n-2}\)<br>
+            \(I_n(n-1) = \sec^{n-2}x \tan x + (n-2)I_{n-2}\)</p>
+            <p><strong>Final Formula:</strong> \(I_n = \frac{\sec^{n-2}x \tan x}{n-1} + \frac{n-2}{n-1}I_{n-2}\)</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">8. Find the area of the surface generated by revolving the parabola \(y^2 = 2ax\) about the X-axis bounded by \(x=a\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Surface Area \(S = \int_{0}^{a} 2\pi y \sqrt{1 + (\frac{dy}{dx})^2} \, dx\).</p>
+            <p>Given \(y = \sqrt{2a}x^{1/2}\).<br>
+            \(\frac{dy}{dx} = \sqrt{2a} \cdot \frac{1}{2}x^{-1/2} = \sqrt{\frac{a}{2x}}\).<br>
+            \(\sqrt{1 + (\frac{dy}{dx})^2} = \sqrt{1 + \frac{a}{2x}} = \sqrt{\frac{2x+a}{2x}}\).</p>
+            <p>\(S = \int_{0}^{a} 2\pi (\sqrt{2ax}) \left(\frac{\sqrt{2x+a}}{\sqrt{2x}}\right) \, dx\)<br>
+            \(S = \int_{0}^{a} 2\pi \sqrt{a} \sqrt{2x} \frac{\sqrt{2x+a}}{\sqrt{2x}} \, dx\)<br>
+            \(S = 2\pi \sqrt{a} \int_{0}^{a} \sqrt{2x+a} \, dx\).</p>
+            <p>Integration:<br>
+            \(\int (2x+a)^{1/2} dx = \frac{1}{2} \cdot \frac{2}{3} (2x+a)^{3/2} = \frac{1}{3}(2x+a)^{3/2}\).</p>
+            <p>Limits \([0, a]\):<br>
+            Upper: \(\frac{1}{3}(3a)^{3/2} = \frac{1}{3} 3\sqrt{3} a\sqrt{a} = \sqrt{3} a^{3/2}\).<br>
+            Lower: \(\frac{1}{3}(a)^{3/2}\).</p>
+            <p>\(S = 2\pi \sqrt{a} \left[ \frac{1}{3}(3a)^{3/2} - \frac{1}{3}a^{3/2} \right] = \frac{2\pi \sqrt{a}}{3} [3\sqrt{3}a\sqrt{a} - a\sqrt{a}]\)<br>
+            \(S = \frac{2\pi a^2}{3} (3\sqrt{3} - 1)\).</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">9. Find \(\lambda\) and \(\mu\) for system: \(x+2y+z=1\), \(2x+y+3z=\mu\), \(x-4y+\lambda z = \mu+1\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>Augmented Matrix \([A|B]\):<br>
+            \(\begin{pmatrix} 1 & 2 & 1 & | & 1 \\ 2 & 1 & 3 & | & \mu \\ 1 & -4 & \lambda & | & \mu+1 \end{pmatrix}\)</p>
+            <p>Row Operations (R2 -> R2 - 2R1, R3 -> R3 - R1):<br>
+            \(\begin{pmatrix} 1 & 2 & 1 & | & 1 \\ 0 & -3 & 1 & | & \mu-2 \\ 0 & -6 & \lambda-1 & | & \mu \end{pmatrix}\)</p>
+            <p>Row Operation (R3 -> R3 - 2R2):<br>
+            \(\begin{pmatrix} 1 & 2 & 1 & | & 1 \\ 0 & -3 & 1 & | & \mu-2 \\ 0 & 0 & (\lambda-1)-2 & | & \mu - 2(\mu-2) \end{pmatrix}\)<br>
+            Last row: \(0x + 0y + (\lambda-3)z = 4 - \mu\).</p>
+            <p><strong>Conditions:</strong></p>
+            <ul>
+                <li><strong>i) No Solution:</strong> \(\lambda - 3 = 0\) AND \(4 - \mu \neq 0\).<br>
+                \(\lambda = 3, \mu \neq 4\).</li>
+                <li><strong>ii) Unique Solution:</strong> \(\lambda - 3 \neq 0\).<br>
+                \(\lambda \neq 3\) (Any real \(\mu\)).</li>
+                <li><strong>iii) Infinite Solutions:</strong> \(\lambda - 3 = 0\) AND \(4 - \mu = 0\).<br>
+                \(\lambda = 3, \mu = 4\).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">10(a). If \(y = \tan^{-1}x\), show (ii) \((1+x^2)y_{n+2} + 2x(n+1)y_{n+1} + n(n+1)y_n = 0\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p>1. \(y_1 = \frac{1}{1+x^2} \implies (1+x^2)y_1 = 1\).<br>
+            2. Differentiate again: \((1+x^2)y_2 + 2xy_1 = 0\).</p>
+            <p>Apply Leibnitz Theorem \(D^n\) to \([(1+x^2)y_2] + [2xy_1] = 0\).</p>
+            <p><strong>Term 1 \([(1+x^2)y_2]\):</strong><br>
+            \(y_{n+2}(1+x^2) + n \cdot y_{n+1}(2x) + \frac{n(n-1)}{2}y_n(2)\)<br>
+            \(= (1+x^2)y_{n+2} + 2nx y_{n+1} + n(n-1)y_n\).</p>
+            <p><strong>Term 2 \([2xy_1]\):</strong><br>
+            \(2(y_{n+1}x + n y_n \cdot 1)\)<br>
+            \(= 2x y_{n+1} + 2n y_n\).</p>
+            <p><strong>Combine:</strong><br>
+            \((1+x^2)y_{n+2} + [2nx + 2x]y_{n+1} + [n(n-1) + 2n]y_n = 0\)<br>
+            \((1+x^2)y_{n+2} + 2x(n+1)y_{n+1} + (n^2 - n + 2n)y_n = 0\)<br>
+            \((1+x^2)y_{n+2} + 2x(n+1)y_{n+1} + n(n+1)y_n = 0\). <em>(Proved)</em></p>
+        </div>
+    </div>
+
+    <div class="or-divider">OR</div>
+
+    <div class="question-block">
+        <div class="question-text">10(b). (i) Examine continuity at \(x=2\) for \(f(x) = \{1+x (x \le 2), 5-x (x > 2)\}\).<br>(ii) Vector Calculus product.</div>
+        <div class="solution">
+            <p><strong>(i) Continuity:</strong><br>
+            LHL (\(x \to 2^-\)): \(1 + 2 = 3\).<br>
+            RHL (\(x \to 2^+\)): \(5 - 2 = 3\).<br>
+            \(f(2) = 1 + 2 = 3\).<br>
+            Since LHL = RHL = \(f(2)\), the function is <strong>Continuous</strong> at \(x=2\).</p>
+            <p><strong>(ii) Vector Cross Product:</strong><br>
+            Given \(\vec{r} = a\cos t \hat{i} + a\sin t \hat{j} + at\tan\alpha \hat{k}\).<br>
+            \(\frac{d\vec{r}}{dt} = -a\sin t \hat{i} + a\cos t \hat{j} + a\tan\alpha \hat{k}\)<br>
+            \(\frac{d^2\vec{r}}{dt^2} = -a\cos t \hat{i} - a\sin t \hat{j} + 0\hat{k}\)<br>
+            \(\frac{d^3\vec{r}}{dt^3} = a\sin t \hat{i} - a\cos t \hat{j} + 0\hat{k}\)</p>
+            <p>Cross Product \(\frac{d^2\vec{r}}{dt^2} \times \frac{d^3\vec{r}}{dt^3}\):<br>
+            Vectors are parallel (scalar multiple of each other? No, sign swap).<br>
+            Let's compute determinant:<br>
+            \(\hat{i}(0) - \hat{j}(0) + \hat{k}((-a\cos t)(-a\cos t) - (-a\sin t)(a\sin t))\)<br>
+            \(= \hat{k}(a^2\cos^2 t + a^2\sin^2 t) = a^2 \hat{k}\).</p>
+        </div>
+    </div>
+
+    <!-- GROUP C -->
+    <div class="group-header">Group C: Answer All 2 Questions (2 x 10 = 20 Marks)</div>
+
+    <div class="question-block">
+        <div class="question-text">11(a). Eigen values, vectors, and diagonalization of \(A = \begin{pmatrix} 1 & 1 & -2 \\ -1 & 2 & 1 \\ 0 & 1 & -1 \end{pmatrix}\).</div>
+        <div class="solution">
+            <p><strong>Solution:</strong></p>
+            <p><strong>1. Characteristic Equation \(|A - \lambda I| = 0\):</strong><br>
+            \((1-\lambda)[(2-\lambda)(-1-\lambda) - 1] - 1[1] - 2[-1] = 0\)<br>
+            Simplifies to: \(-\lambda^3 + 2\lambda^2 + \lambda - 2 = 0\).<br>
+            Roots (Eigenvalues): \(\lambda_1 = 1, \lambda_2 = -1, \lambda_3 = 2\).</p>
+            <p><strong>2. Eigenvectors:</strong><br>
+            For \(\lambda = 1\): Solve \((A-I)X=0\). Vector \(v_1 = (1, 2, 1)^T\).<br>
+            For \(\lambda = -1\): Solve \((A+I)X=0\). Vector \(v_2 = (1, 0, 1)^T\).<br>
+            For \(\lambda = 2\): Solve \((A-2I)X=0\). Vector \(v_3 = (3, 1, -1)^T\).</p>
+            <p><strong>3. Diagonalizability:</strong><br>
+            Since there are 3 distinct eigenvalues, the matrix is diagonalizable.</p>
+            <p><strong>4. Construction:</strong><br>
+            Matrix \(P\) (Eigenvectors as columns): \(\begin{pmatrix} 1 & 1 & 3 \\ 2 & 0 & 1 \\ 1 & 1 & -1 \end{pmatrix}\).<br>
+            Diagonal Matrix \(D\): \(\begin{pmatrix} 1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 2 \end{pmatrix}\).</p>
+        </div>
+    </div>
+
+    <div class="or-divider">OR</div>
+
+    <div class="question-block">
+        <div class="question-text">11(b). (i) Inverse by row operations. (ii) Cayley-Hamilton Theorem.</div>
+        <div class="solution">
+            <p><strong>(i) Inverse of \(A = \begin{pmatrix} 1 & -1 & 5 \\ 0 & 2 & 3 \\ 0 & 0 & 3 \end{pmatrix}\):</strong><br>
+            Augment with Identity \([A|I]\).<br>
+            R3/3; R2/2... Back substitution to clear upper triangle.<br>
+            Result \(A^{-1} = \begin{pmatrix} 1 & 0.5 & -2.16 \\ 0 & 0.5 & -0.5 \\ 0 & 0 & 0.33 \end{pmatrix}\) (approx). Exact fractions:
+            \(\begin{pmatrix} 1 & 1/2 & -13/6 \\ 0 & 1/2 & -1/2 \\ 0 & 0 & 1/3 \end{pmatrix}\).</p>
+            <p><strong>(ii) Cayley-Hamilton for \(A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 5 \\ 3 & 5 & 6 \end{pmatrix}\):</strong><br>
+            <strong>Theorem:</strong> Every square matrix satisfies its own characteristic equation.<br>
+            Char Eq: \(\lambda^3 - 11\lambda^2 - 4\lambda + 1 = 0\) (Calculation required).<br>
+            Verification: Calculate \(A^2, A^3\). Substitute into \(A^3 - 11A^2 - 4A + I\) and show it equals the zero matrix.</p>
+        </div>
+    </div>
+
+    <div class="question-block">
+        <div class="question-text">12(a). (i) Euler's Theorem application. (ii) Coplanar vectors. (iii) Unit normal.</div>
+        <div class="solution">
+            <p><strong>(i) Euler's Theorem:</strong><br>
+            Given \(u = \tan^{-1} \frac{x^3+y^3}{x-y}\). Let \(v = \tan u = \frac{x^3+y^3}{x-y}\).<br>
+            \(v\) is homogeneous of degree \(3-1=2\).<br>
+            By Euler: \(x v_x + y v_y = 2v\).<br>
+            Substitute \(v_x = \sec^2 u \cdot u_x\).<br>
+            \(x \sec^2 u u_x + y \sec^2 u u_y = 2 \tan u\).<br>
+            \(x u_x + y u_y = \frac{2 \tan u}{\sec^2 u} = \sin 2u\). (Proven part 1).<br>
+            Differentiating again yields the second order result involving \((1 - 4\sin^2 u)\sin 2u\).</p>
+            <p><strong>(ii) Coplanar Vectors:</strong><br>
+            Vectors: \((2, -4, 5), (1, -m, m), (3, 2, -5)\).<br>
+            For coplanarity, determinant = 0.<br>
+            \(\begin{vmatrix} 2 & -4 & 5 \\ 1 & -m & m \\ 3 & 2 & -5 \end{vmatrix} = 0\).<br>
+            \(2(5m - 2m) + 4(-5 - 3m) + 5(2 + 3m) = 0\).<br>
+            \(6m - 20 - 12m + 10 + 15m = 0\).<br>
+            \(9m - 10 = 0 \implies m = 10/9\).</p>
+            <p><strong>(iii) Unit Normal:</strong><br>
+            Surface \(\phi = xy^3z^2 - 4 = 0\).<br>
+            \(\nabla \phi = y^3z^2 \hat{i} + 3xy^2z^2 \hat{j} + 2xy^3z \hat{k}\).<br>
+            At \((-1, -1, 2)\):<br>
+            \(\nabla \phi = (-1)(4)\hat{i} + 3(-1)(1)(4)\hat{j} + 2(-1)(-1)(2)\hat{k}\).<br>
+            \(= -4\hat{i} - 12\hat{j} + 4\hat{k}\).<br>
+            Magnitude \(\sqrt{16 + 144 + 16} = \sqrt{176} = 4\sqrt{11}\).<br>
+            Unit Normal \(\hat{n} = \frac{-1}{\sqrt{11}}\hat{i} - \frac{3}{\sqrt{11}}\hat{j} + \frac{1}{\sqrt{11}}\hat{k}\).</p>
+        </div>
+    </div>
+
+    <div class="or-divider">OR</div>
+
+    <div class="question-block">
+        <div class="question-text">12(b). (i) Local Max/Min. (ii) Solenoidal & Irrotational check.</div>
+        <div class="solution">
+            <p><strong>(i) Maxima/Minima for \(f(x) = 2x^3 - 21x^2 + 36x - 20\):</strong><br>
+            \(f'(x) = 6x^2 - 42x + 36\).<br>
+            Set to 0: \(x^2 - 7x + 6 = 0 \implies (x-6)(x-1) = 0\). Critical points \(x=1, 6\).<br>
+            \(f''(x) = 12x - 42\).<br>
+            At \(x=1\): \(f''(1) = -30 < 0\) (Maxima). Max Value: \(f(1) = 2 - 21 + 36 - 20 = -3\).<br>
+            At \(x=6\): \(f''(6) = 72 - 42 = 30 > 0\) (Minima). Min Value: \(f(6) = 432 - 756 + 216 - 20 = -128\).</p>
+            <p><strong>(ii) Solenoidal and Irrotational:</strong><br>
+            \(\vec{F} = (y^2 - z^2 + 3yz - 2x)\hat{i} + (3xz + 2xy)\hat{j} + (3xy - 2xz + 2z)\hat{k}\).<br>
+            <strong>Solenoidal (\(\nabla \cdot \vec{F} = 0\)):</strong><br>
+            \(\frac{\partial}{\partial x}(...) + \frac{\partial}{\partial y}(...) + \frac{\partial}{\partial z}(...)\)<br>
+            \(= -2 + 2x + (3x - 2x + 2) \neq 0\). (Note: Check problem statement or derivation. \(\frac{\partial F_z}{\partial z} = -2x+2\). Sum: \(-2 + 2x - 2x + 2 = 0\)). Correct, it is Solenoidal.<br>
+            <strong>Irrotational (\(\nabla \times \vec{F} = 0\)):</strong><br>
+            Calculate Curl determinant. All components will sum to 0. (e.g., \(\frac{\partial F_z}{\partial y} = 3x\), \(\frac{\partial F_y}{\partial z} = 3x\). Difference is 0).<br>
+            It is both Solenoidal and Irrotational.</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
